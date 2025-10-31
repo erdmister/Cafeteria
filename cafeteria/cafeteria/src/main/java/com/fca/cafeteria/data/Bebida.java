@@ -3,19 +3,21 @@ package com.fca.cafeteria.data;
 import jakarta.persistence.*;
 import lombok.Data;
 
-@Entity // Indica que esto es una tabla BD
-@Table(name = "tBebida") //nombre de la tabla
-@Data // Implementa los metodos get, set, etc...
+@Entity
+@Table(name="tBebida")
+@Data
 public class Bebida {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="idBebida")
     private Integer idBebida;
-
+    @Column(name="nombre")
     private String nombre;
+    @Column(name="descripcion")
     private String descripcion;
 
     @ManyToOne
-    @JoinColumn(name = "idTipoBebida") // Para señalar que va a ser una llave foranea
+    @JoinColumn(name="idTipoBebida")
     private TipoBebida tipoBebida;
+
 }

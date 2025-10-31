@@ -1,21 +1,24 @@
 package com.fca.cafeteria.data;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
-import java.util.List;
 
 @Entity
-@Table(name = "tIngrediente")
+@Table(name="tIngrediente")
 @Data
 public class Ingrediente {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="idIngrediente")
     private Integer idIngrediente;
-
+    @Column(name="nombre")
     private String nombre;
-
-    @OneToMany(mappedBy = "ingrediente")
-    private List<BebidaIngrediente> bebidaIngredientes;
+    @Column(name="descripcion")
+    private String descripcion;
+    @Column(name="costo")
+    private double costo;
 
 }

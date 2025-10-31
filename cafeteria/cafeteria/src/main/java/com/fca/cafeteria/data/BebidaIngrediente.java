@@ -1,24 +1,20 @@
 package com.fca.cafeteria.data;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "tBebidaIngrediente")
-@Data
+@Table(name="tBebidaIngrediente")
+@Data //para no escribir hashcode, getters, setter, equals
 public class BebidaIngrediente {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="idBebidaIngrediente")
     private Integer idBebidaIngrediente;
+    @Column(name="cantidad")
+    private int cantidad;
 
-    @ManyToOne
-    @JoinColumn(name = "idBebida")
-    private Bebida bebida;
-
-    @ManyToOne
-    @JoinColumn(name = "idIngrediente")
-    private Ingrediente ingrediente;
-
-    private Integer cantidad;  // Cantidad del ingrediente en la bebida
 }
